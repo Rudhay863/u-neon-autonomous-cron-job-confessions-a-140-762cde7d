@@ -12,19 +12,19 @@ LINE = (
 )
 
 
+def write_entry(out_dir: str) -> None:
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(LINE + "\n")
+
+
 def main() -> None:
     assert 1 <= len(LINE) <= 140
-    out_dir = "/output"
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
+        write_entry("/output")
     except OSError:
         # Local fallback when /output is not writable (outside the sandbox).
-        os.makedirs("output", exist_ok=True)
-        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
+        write_entry("output")
 
 
 if __name__ == "__main__":
